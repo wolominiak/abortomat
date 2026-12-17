@@ -17,4 +17,4 @@ Adres: `/panel`. Banery (PNG, JPG, WebP, GIF do 2 MB), link, terminy, statystyki
 
 - `POINTS` - punkty na mapie i liście
 - `NEWS` - aktualności: data, tytuł, opis, link
-- stopka - wydawca, e-mail i polityka prywatności do uzupełnienia
+- stopka - e-mail kontaktowy
