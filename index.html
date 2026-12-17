@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abortomaty w Polsce - mapa, adresy i zasady odbioru</title>
+<meta name="description" content="Mapa abortomatów w Polsce: gdzie stoją, jak działa odbiór i jaki jest aktualny stan prawny. Niezależny serwis informacyjny.">
+<link rel="canonical" href="https://abortomat.pl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Abortomaty w Polsce - mapa, adresy i zasady odbioru">
+<meta property="og:description" content="Mapa abortomatów w Polsce: gdzie stoją, jak działa odbiór i jaki jest aktualny stan prawny. Niezależny serwis informacyjny.">
+<meta property="og:url" content="https://abortomat.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#210a1b);--ink:light-dark(#3b1030,#ffeef3);--sun:light-dark(#ff9ebb,#5a1c45);--land:light-dark(#3b1030,#ffeef3);--hot:light-dark(#c2185b,#ff7fa8);--soft:light-dark(#fff0f4,#33122a);--line:light-dark(#3b103033,#ffeef333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:20px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding:0 20px}section{padding:56px 0}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--hot);color:light-dark(#fff,#3b1030);font-weight:600;text-decoration:none;border-radius:6px}
+.ad{display:grid;place-content:center;text-align:center;border:2px dashed var(--line);background:var(--soft);padding:12px;font-size:14px;margin:auto;width:100%}
+.ad b{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sun)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:14px}
+nav strong{font:700 24px "Familjen Grotesk",sans-serif;margin-right:auto}nav small{display:block;font:400 14px/1.4 "Instrument Sans",sans-serif}
+nav a{min-height:44px;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:20px 44px}
+.hero svg{width:100%;height:auto;display:block}
+label{font-weight:600;display:block;margin-bottom:6px}
+select{font:inherit;min-height:48px;width:100%;max-width:340px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px}
+#near{min-height:52px;margin-top:12px;font-size:17px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="w">
+<nav aria-label="Główna"><strong>abortomat.pl<small>Niezależny serwis informacyjny</small></strong><a href="#punkty">Punkty</a><a href="#jak">Jak działa</a><a href="#prawo">Prawo</a><a href="#news">Aktualności</a><a href="#faq">Pytania</a></nav>
+<div class="hero"><div>
+<h1>Gdzie w Polsce stoją abortomaty</h1>
+<p>Mapa punktów, zasady odbioru i aktualny stan prawny. Na dziś działa jeden abortomat, w Warszawie.</p>
+<label for="city">Wybierz swoje miasto</label>
+<select id="city"></select>
+<p id="near" aria-live="polite"></p>
+<a class="btn" href="#punkty">Zobacz adres</a>
+</div>
+<svg id="map" viewBox="-12 -8 650 612" role="img" aria-label="Mapa Polski z zaznaczonym abortomatem w Warszawie"></svg>
+</div></div></header>
+
+<div class="w" style="padding-top:28px"><div class="ad" style="max-width:970px;min-height:120px"><b>Reklama</b>Baner pod mapą: 970 x 250, mobile 320 x 100</div></div>
+
+<style>
+.pt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.card{background:var(--soft);padding:26px;border-radius:8px;margin-bottom:16px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 20px}.card dt{font-weight:600}.card dd{margin:0}
+@media(max-width:700px){.pt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="punkty"><div class="w"><h2>Lista punktów</h2><div class="pt"><div id="list"></div>
+<aside class="ad" style="min-height:250px"><b>Reklama</b>Prostokąt przy liście: 300 x 250</aside></div></div></section>
+
+<style>
+#jak{background:var(--sun)}#jak ol{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+#jak li svg{width:84px;height:84px;display:block;margin-bottom:12px}
+.sos{border-top:2px solid var(--ink);padding-top:18px}
+</style>
+<section id="jak"><div class="w"><h2>Jak działa odbiór</h2>
+<ol>
+<li><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="5"><path d="M8 14h68v44H38L22 74V58H8z"/><path d="M22 30h40M22 43h26"/></svg><h3>Kontakt online</h3><p>Najpierw potrzebny jest kontakt z organizacją Women Help Women. Bez niego skrytka się nie otworzy.</p></li>
+<li><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="5"><path d="M6 24h72v36H6z"/><path d="M17 42h4M27 42h4M37 42h4M47 42h4M57 42h4M67 42h4" stroke-width="7"/></svg><h3>Kod PIN</h3><p>Organizacja przekazuje indywidualny, sześciocyfrowy kod przypisany do jednej skrytki.</p></li>
+<li><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="5"><path d="M8 8h68v68H8zM8 42h68M42 8v68"/><path d="M42 42h34v34H42z" fill="currentColor"/></svg><h3>Odbiór na miejscu</h3><p>Po wpisaniu kodu otwiera się właściwa skrytka. Urządzenie stoi wewnątrz lokalu i ma 22 skrytki.</p></li>
+</ol>
+<div class="sos"><h3>Nagłe pogorszenie stanu zdrowia</h3><p>Przy silnym krwawieniu, omdleniu, wysokiej gorączce lub narastającym bólu zadzwoń pod 112 albo jedź na SOR. Ta strona nie udziela porad medycznych i nie podaje dawkowania leków.</p></div>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px}</style>
+<section id="prawo"><div class="w"><h2>Stan prawny bez uproszczeń</h2><div class="two">
+<div><h3>Osoba przerywająca własną ciążę</h3><p>Nie podlega karze. Lekarz może legalnie przerwać ciążę, gdy zagraża ona życiu lub zdrowiu kobiety albo gdy zachodzi uzasadnione podejrzenie, że powstała w wyniku czynu zabronionego.</p></div>
+<div><h3>Osoba, która pomaga</h3><p>Art. 152 § 2 Kodeksu karnego przewiduje do 3 lat więzienia za pomoc w przerwaniu ciąży z naruszeniem ustawy lub nakłanianie do niego.</p></div>
+<div><h3>Stanowisko Ministerstwa Zdrowia</h3><p>Ustawa nie przewiduje wydawania leków na receptę przez automatyczną skrytkę, a mifepriston nie jest dopuszczony do obrotu w Polsce. <a href="https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDZKKE2/i20270-o1.pdf">Odpowiedź z 3 listopada 2026</a></p></div>
+<div><h3>Prokuratura</h3><p>Główny Inspektor Farmaceutyczny złożył zawiadomienie w sprawie urządzenia. Ministerstwo zaznacza, że nie przesądza o winie.</p></div>
+</div><p>Stan na 17 grudnia 2026. To informacja, nie porada prawna.</p></div></section>
+
+<div class="w"><div class="ad" style="max-width:728px;min-height:100px"><b>Reklama</b>Baner między sekcjami: 728 x 90, mobile 320 x 100</div></div>
+
+<style>
+#news article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}#news h3{margin-bottom:6px}#news p{margin:0}
+@media(max-width:600px){#news article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="news"><div class="w"><h2>Aktualności</h2><div id="nl"></div></div></section>
+
+<style>
+#faq{background:var(--soft)}details{border-top:1px solid var(--line);padding:4px 0}summary{font-weight:600;font-size:18px;min-height:48px;display:flex;align-items:center;cursor:pointer}
+footer{background:light-dark(#3b1030,#16060f);color:#ffeef3;padding:40px 0}footer p{max-width:80ch}
+</style>
+<section id="faq"><div class="w"><h2>Pytania i odpowiedzi</h2>
+<details open><summary>Czy można podejść i po prostu odebrać tabletki?</summary><p>Nie. Skrytka otwiera się tylko po wpisaniu kodu otrzymanego wcześniej od organizacji.</p></details>
+<details><summary>Kto prowadzi abortomat?</summary><p>Women Help Women i Aborcyjny Dream Team. Urządzenie stoi w ich warszawskim lokalu Abotak.</p></details>
+<details><summary>Czy powstaną kolejne?</summary><p>Organizatorki zapowiadały, że następne punkty mogą pojawić się w innych miastach. Nie podały miast ani terminów.</p></details>
+<details><summary>O co toczy się spór?</summary><p>Zwolennicy widzą w urządzeniu szybszy i dyskretny dostęp do aborcji farmakologicznej. Przeciwnicy sprzeciwiają się przerywaniu ciąży i wskazują na obchodzenie prawa oraz wydawanie leków poza apteką.</p></details>
+<details><summary>Czy to oficjalna strona abortomatu?</summary><p>Nie. Serwis jest niezależny, nie wydaje kodów, nie sprzedaje leków i nie pośredniczy w ich uzyskaniu.</p></details>
+</div></section>
+<footer><div class="w"><h3>abortomat.pl</h3><p>Niezależny serwis informacyjny. Nie jest prowadzony przez Women Help Women, Aborcyjny Dream Team ani Abotak.</p><p>Wydawca, adres e-mail do zgłoszeń, polityka prywatności: do uzupełnienia przed publikacją.</p></div></footer>
+
+<script>{
+// Nowy abortomat = nowy wpis tutaj. Mapa, lista i odległości liczą się same.
+const POINTS=[{city:'Warszawa',place:'Abotak',street:'ul. Wiejska 9',lat:52.226,lon:21.026,since:'29 września 2026',note:'Wewnątrz lokalu. Godziny dostępu potwierdź przed przyjazdem.'}];
+const NEWS=[
+['30 listopada 2026','Prezydent wetuje dwie ustawy łagodzące przepisy aborcyjne','Weto zatrzymało zmiany, abortomat działa dalej.','https://eureports.com/2026/11/after-polands-abortion-veto-the-abortomat-keeps-dispensing/'],
+['3 listopada 2026','Ministerstwo Zdrowia odpowiada posłom','W piśmie jest informacja o zawiadomieniu do prokuratury.','https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDZKKE2/i20270-o1.pdf'],
+['29 września 2026','Pierwszy abortomat staje naprzeciwko Sejmu','Organizacje pokazały działanie urządzenia w Warszawie.','https://oko.press/za-pomoc-w-aborcji-groza-3-lata-wiezienia-dlatego-powstal-abortomat']];
+const CITIES={'Białystok':[53.13,23.16],'Bydgoszcz':[53.12,18.0],'Gdańsk':[54.35,18.65],'Katowice':[50.26,19.02],'Kielce':[50.87,20.63],'Kraków':[50.06,19.94],'Lublin':[51.25,22.57],'Łódź':[51.76,19.46],'Olsztyn':[53.78,20.48],'Opole':[50.67,17.92],'Poznań':[52.41,16.93],'Rzeszów':[50.04,22.0],'Szczecin':[53.43,14.55],'Warszawa':[52.23,21.01],'Wrocław':[51.11,17.04],'Zielona Góra':[51.94,15.5]};
+const B=[14.2,53.9,14.8,54.05,15.6,54.2,16.3,54.4,16.9,54.6,17.7,54.78,18.3,54.83,18.8,54.62,18.45,54.7,18.55,54.45,18.95,54.35,19.6,54.46,20.5,54.38,21.5,54.33,22.79,54.36,23.3,54.25,23.5,53.95,23.6,53.4,23.9,52.95,23.9,52.7,23.2,52.3,23.65,52.05,23.55,51.6,24.1,50.85,23.95,50.4,23.5,50.25,22.7,49.65,22.85,49.05,22,49.25,21.4,49.43,20.9,49.3,20.1,49.2,19.8,49.2,19.45,49.6,19.15,49.4,18.85,49.52,18.55,49.9,18,50,17.6,50.25,17,50.4,16.9,50.2,16.65,50.1,16.2,50.42,16.4,50.6,15.8,50.75,14.82,50.87,15.03,51.3,14.7,51.55,14.6,52.1,14.55,52.4,14.6,52.6,14.15,52.85,14.4,53.2,14.25,53.7];
+const $=i=>document.getElementById(i),xy=(la,lo)=>[(lo-14)*61.6,(54.9-la)*100];
+const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+let path='';for(let i=0;i<B.length;i+=2)path+=(i?'L':'M')+xy(B[i+1],B[i]).map(n=>n.toFixed(1)).join(' ');
+const draw=()=>{const sel=$('city').value,c=CITIES[sel];let s=`<path d="${path}Z" fill="var(--land)" stroke="var(--land)" stroke-width="8" stroke-linejoin="round"/>`;
+ let best=null;if(c)for(const p of POINTS){const d=km(c[0],c[1],p.lat,p.lon);if(!best||d<best.d)best={p,d}}
+ for(const n in CITIES){const[x,y]=xy(...CITIES[n]);if(n==='Warszawa')continue;s+=`<circle cx="${x}" cy="${y}" r="${n===sel?9:4}" fill="var(--sun)"/>`;if(n===sel||/Gda|Krak|Wroc|Pozn/.test(n))s+=`<text x="${Math.max(x,62)}" y="${y+27}" text-anchor="middle" font-size="20" font-weight="600" fill="var(--sun)">${n}</text>`}
+ if(best&&best.d>15){const a=xy(...c),b=xy(best.p.lat,best.p.lon);s+=`<path d="M${a}L${b}" stroke="var(--sun)" stroke-width="4" stroke-dasharray="4 10" stroke-linecap="round"/>`}
+ for(const p of POINTS){const[x,y]=xy(p.lat,p.lon);s+=`<path d="M${x} ${y}C${x-14} ${y-26} ${x-30} ${y-36} ${x-30} ${y-58}a30 30 0 0 1 60 0C${x+30} ${y-36} ${x+14} ${y-26} ${x} ${y}z" fill="var(--hot)"/><circle cx="${x}" cy="${y-58}" r="11" fill="var(--sun)"/><text x="${x}" y="${y+28}" text-anchor="middle" font-size="25" font-weight="700" fill="var(--sun)">${p.city}</text>`}
+ $('map').innerHTML=s;
+ $('near').textContent=best?(best.d<15?`Abortomat jest w Twoim mieście: ${best.p.street}.`:`Najbliższy: ${best.p.city}, ${best.p.street}, około ${Math.round(best.d/5)*5} km w linii prostej.`):'';};
+$('city').innerHTML='<option value="">Miasto</option>'+Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('');
+$('city').addEventListener('change',draw);draw();
+$('list').innerHTML=POINTS.map(p=>`<div class="card"><h3>${p.city}, ${p.place}</h3><dl><dt>Adres</dt><dd>${p.street}</dd><dt>Działa od</dt><dd>${p.since}</dd><dt>Dostęp</dt><dd>${p.note}</dd></dl><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.street+', '+p.city)}">Otwórz w Mapach Google</a></div>`).join('');
+$('nl').innerHTML=NEWS.map(n=>`<article><span>${n[0]}</span><div><h3><a href="${n[3]}">${n[1]}</a></h3><p>${n[2]}</p></div></article>`).join('');
+}</script></body></html>
