@@ -21,8 +21,8 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-si
 p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .w{max-width:1240px;margin:auto;padding:0 20px}section{padding:56px 0}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--hot);color:light-dark(#fff,#3b1030);font-weight:600;text-decoration:none;border-radius:6px}
-.ad{display:grid;place-content:center;text-align:center;border:2px dashed var(--line);background:var(--soft);padding:12px;font-size:14px;margin:auto;width:100%}
-.ad b{display:block}
+.blok{margin:auto;width:fit-content;max-width:100%}.blok[hidden]{display:none}.blok small{display:block;font-size:13px;margin-bottom:4px}
+.blok img{display:block;max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -51,16 +51,16 @@ select{font:inherit;min-height:48px;width:100%;max-width:340px;padding:0 12px;bo
 <svg id="map" viewBox="-12 -8 650 612" role="img" aria-label="Mapa Polski z zaznaczonym abortomatem w Warszawie"></svg>
 </div></div></header>
 
-<div class="w" style="padding-top:28px"><div class="ad" style="max-width:970px;min-height:120px"><b>Reklama</b>Baner pod mapą: 970 x 250, mobile 320 x 100</div></div>
+<div class="w"><div class="blok" data-b="gora" style="padding-top:28px" hidden></div></div>
 
 <style>
-.pt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.pt{display:grid;gap:32px}.pt:has(.blok:not([hidden])){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .card{background:var(--soft);padding:26px;border-radius:8px;margin-bottom:16px}
 .card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 20px}.card dt{font-weight:600}.card dd{margin:0}
-@media(max-width:700px){.pt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.pt:has(.blok:not([hidden])){grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="punkty"><div class="w"><h2>Lista punktów</h2><div class="pt"><div id="list"></div>
-<aside class="ad" style="min-height:250px"><b>Reklama</b>Prostokąt przy liście: 300 x 250</aside></div></div></section>
+<div class="blok" data-b="lista" hidden></div></div></div></section>
 
 <style>
 #jak{background:var(--sun)}#jak ol{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
@@ -84,7 +84,7 @@ select{font:inherit;min-height:48px;width:100%;max-width:340px;padding:0 12px;bo
 <div><h3>Prokuratura</h3><p>Główny Inspektor Farmaceutyczny złożył zawiadomienie w sprawie urządzenia. Ministerstwo zaznacza, że nie przesądza o winie.</p></div>
 </div><p>Stan na 17 grudnia 2026. To informacja, nie porada prawna.</p></div></section>
 
-<div class="w"><div class="ad" style="max-width:728px;min-height:100px"><b>Reklama</b>Baner między sekcjami: 728 x 90, mobile 320 x 100</div></div>
+<div class="w"><div class="blok" data-b="srodek" hidden></div></div>
 
 <style>
 #news article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}#news h3{margin-bottom:6px}#news p{margin:0}
@@ -128,4 +128,16 @@ $('city').innerHTML='<option value="">Miasto</option>'+Object.keys(CITIES).map(c
 $('city').addEventListener('change',draw);draw();
 $('list').innerHTML=POINTS.map(p=>`<div class="card"><h3>${p.city}, ${p.place}</h3><dl><dt>Adres</dt><dd>${p.street}</dd><dt>Działa od</dt><dd>${p.since}</dd><dt>Dostęp</dt><dd>${p.note}</dd></dl><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.street+', '+p.city)}">Otwórz w Mapach Google</a></div>`).join('');
 $('nl').innerHTML=NEWS.map(n=>`<article><span>${n[0]}</span><div><h3><a href="${n[3]}">${n[1]}</a></h3><p>${n[2]}</p></div></article>`).join('');
+
+// Bloki z panelu. Puste miejsca są niewidoczne.
+const licz=(id,k)=>fetch('/api/blok',{method:'POST',body:JSON.stringify({id,k}),keepalive:true}).catch(()=>{});
+fetch('/api/blok').then(r=>r.ok?r.json():[]).then(L=>{for(const el of document.querySelectorAll('[data-b]')){
+ const z=L.filter(b=>b.miejsce===el.dataset.b);if(!z.length)continue;
+ const b=z[Math.floor(Math.random()*z.length)],o=document.createElement('small'),a=document.createElement('a'),p=document.createElement('picture'),i=new Image();
+ o.textContent='Reklama';a.href=b.link;a.target='_blank';a.rel='sponsored noopener';
+ if(b.obraz_m){const s=document.createElement('source');s.media='(max-width:700px)';s.srcset='/m/'+b.obraz_m;p.append(s)}
+ i.alt=b.alt||'Reklama';i.onerror=()=>{el.hidden=true};p.append(i);a.append(p);el.append(o,a);
+ i.onload=()=>{el.hidden=false;new IntersectionObserver((w,ob)=>{if(w.some(x=>x.isIntersecting)){ob.disconnect();licz(b.id,0)}},{threshold:.5}).observe(a)};
+ i.src='/m/'+b.obraz;
+ a.addEventListener('click',()=>licz(b.id,1));a.addEventListener('auxclick',e=>{if(e.button===1)licz(b.id,1)})}}).catch(()=>{});
 }</script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel - abortomat.pl</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#210a1b);--ink:light-dark(#3b1030,#ffeef3);--hot:light-dark(#c2185b,#ff7fa8);--soft:light-dark(#fff0f4,#33122a);--line:light-dark(#3b103033,#ffeef333)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1000px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}header b{font-size:20px;margin-right:auto}
+h1{font-size:28px;margin:0 0 16px}h2{font-size:22px;margin:32px 0 12px}h3{margin:0;font-size:18px;overflow-wrap:anywhere}
+label{display:block;font-weight:600;margin-bottom:14px}label span{display:block;font-weight:400;font-size:14px}
+input,select{font:inherit;width:100%;min-height:44px;padding:8px 12px;margin-top:4px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
+input[type=checkbox]{width:22px;min-height:22px;margin:0 8px 0 0;vertical-align:middle}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:1px solid var(--hot);border-radius:6px;background:none;color:var(--hot);cursor:pointer}button.g{background:var(--hot);color:light-dark(#fff,#3b1030)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+form{background:var(--soft);padding:20px;border-radius:8px}#login{max-width:380px}
+.dwa{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 20px}.rzad{display:flex;flex-wrap:wrap;gap:10px}
+.r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}.r img{max-width:100%;max-height:130px}.r p{margin:4px 0 10px;font-size:15px;overflow-wrap:anywhere}
+#info{min-height:24px;margin:0 0 12px;font-weight:600}@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><b>Panel abortomat.pl</b><a href="/" target="_blank" style="color:inherit">Zobacz stronę</a><button id="out" hidden>Wyloguj</button></header>
+<main><p id="info" role="status"></p>
+<form id="login" hidden><h1>Logowanie</h1><label>Hasło<input type="password" id="haslo" autocomplete="current-password" required></label><button class="g">Zaloguj</button></form>
+<div id="app" hidden>
+<form id="f"><h1 id="ft">Nowa reklama</h1><div class="dwa">
+<label>Nazwa (widoczna tylko tutaj)<input id="nazwa" maxlength="120" required></label>
+<label>Miejsce<select id="miejsce"><option value="gora">Pod mapą, 970 x 250</option><option value="lista">Przy liście punktów, 300 x 250</option><option value="srodek">Przed aktualnościami, 728 x 90</option></select></label>
+<label>Link reklamodawcy<input id="link" type="url" placeholder="https://" required></label>
+<label>Opis obrazka<input id="alt" maxlength="200" placeholder="Co widać na banerze"></label>
+<label>Baner<span id="po"></span><input id="obraz" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<label>Baner na telefon (opcjonalnie)<span id="pm">Najlepiej 320 x 100</span><input id="obraz_m" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<label>Od dnia (opcjonalnie)<input id="od" type="date"></label><label>Do dnia włącznie (opcjonalnie)<input id="do_dnia" type="date"></label></div>
+<label><input id="aktywny" type="checkbox" checked>Włączona</label>
+<div class="rzad"><button class="g" id="zap">Dodaj reklamę</button><button type="button" id="anuluj" hidden>Anuluj edycję</button></div></form>
+<h2>Twoje reklamy</h2><div id="lista"></div></div></main>
+<script>{
+const $=i=>document.getElementById(i),POLA=['nazwa','miejsce','link','alt','od','do_dnia'],GDZIE={gora:'Pod mapą',lista:'Przy liście punktów',srodek:'Przed aktualnościami'};
+let dane=[],ed=null;
+const info=t=>{$('info').textContent=t||''};
+const api=async(q,o={})=>{const r=await fetch('/api/panel'+q,o),d=await r.json().catch(()=>({}));if(r.status===401&&!q.includes('login'))ekran(false);if(!r.ok)throw new Error(d.blad||'Coś poszło nie tak. Spróbuj ponownie.');return d};
+const ekran=z=>{$('login').hidden=z;$('app').hidden=$('out').hidden=!z};
+const e=(t,x,k)=>{const n=document.createElement(t);if(x)n.textContent=x;if(k)n.onclick=k;return n};
+const nowa=()=>{ed=null;$('f').reset();$('ft').textContent='Nowa reklama';$('zap').textContent='Dodaj reklamę';$('anuluj').hidden=true;$('po').textContent='PNG, JPG, WebP lub GIF, do 2 MB';$('pm').textContent='Najlepiej 320 x 100'};
+const zmien=b=>{nowa();ed=b;for(const p of POLA)$(p).value=b[p]||'';$('aktywny').checked=b.aktywny;$('ft').textContent='Edycja reklamy';$('zap').textContent='Zapisz zmiany';$('anuluj').hidden=false;$('po').textContent='Zostaw puste, żeby nie zmieniać';$('pm').textContent=b.obraz_m?'Zostaw puste, żeby nie zmieniać':'Najlepiej 320 x 100';$('f').scrollIntoView()};
+const dzis=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw'}).format(new Date());
+const stan=b=>!b.aktywny?'Wyłączona':b.od&&b.od>dzis()?'Zaplanowana':b.do_dnia&&b.do_dnia<dzis()?'Zakończona':'Wyświetla się';
+const ctr=(k,w)=>w?(100*k/w).toFixed(1).replace('.',',')+'%':'brak';
+const wysylka=b=>({...Object.fromEntries([...POLA,'obraz','obraz_m','aktywny'].map(p=>[p,b[p]]))});
+const rysuj=()=>{const L=$('lista');L.replaceChildren();if(!dane.length)L.append(e('p','Nie masz jeszcze reklam. Puste miejsca są na stronie niewidoczne.'));
+ for(const b of dane){const r=e('div'),i=new Image(),d=e('div'),z=e('div'),s=b.stat;r.className='r';z.className='rzad';i.src='/m/'+b.obraz;i.alt=b.alt;const o=e('div');o.append(i);
+ d.append(e('h3',b.nazwa),e('p',`${stan(b)}. ${GDZIE[b.miejsce]}. ${b.od||b.do_dnia?`Termin: ${b.od||'od teraz'} do ${b.do_dnia||'odwołania'}.`:'Bez terminu.'}`),e('p',b.link),e('p',`7 dni: ${s.wysw7} wyświetleń, ${s.klik7} kliknięć, CTR ${ctr(s.klik7,s.wysw7)}. Razem: ${s.wysw} wyświetleń, ${s.klik} kliknięć.`));
+ z.append(e('button','Edytuj',()=>zmien(b)),e('button',b.aktywny?'Wyłącz':'Włącz',()=>rob(()=>api('?id='+b.id,{method:'PUT',body:JSON.stringify({...wysylka(b),aktywny:!b.aktywny})}),'Zapisano.')));
+ const u=e('button','Usuń',()=>{if(u.dataset.t)rob(()=>api('?id='+b.id,{method:'DELETE'}),'Usunięto.');else{u.dataset.t=1;u.textContent='Na pewno usunąć razem ze statystykami?';setTimeout(()=>{delete u.dataset.t;u.textContent='Usuń'},5000)}});
+ z.append(u);d.append(z);r.append(o,d);L.append(r)}};
+const wczytaj=async()=>{dane=await api('');ekran(true);rysuj()};
+const rob=async(f,ok)=>{const B=[...document.querySelectorAll('button')];B.forEach(b=>b.disabled=true);info('Chwila...');try{await f();if(ok)await wczytaj();info(ok?ok+' Na stronie zmiana będzie widoczna w ciągu kilku minut.':'')}catch(x){info(x.message)}finally{B.forEach(b=>b.disabled=false)}};
+const plik=async p=>{const f=$(p).files[0];if(!f)return ed?ed[p]:null;if(f.size>2097152)throw new Error('Plik może mieć najwyżej 2 MB.');return(await api('?co=plik',{method:'POST',body:f,headers:{'Content-Type':'application/octet-stream'}})).plik};
+$('login').onsubmit=v=>{v.preventDefault();rob(async()=>{await api('?co=login',{method:'POST',body:JSON.stringify({haslo:$('haslo').value})});$('haslo').value='';await wczytaj()})};
+$('out').onclick=()=>rob(async()=>{await api('?co=wyloguj',{method:'POST'});dane=[];nowa();ekran(false)});
+$('anuluj').onclick=nowa;
+$('f').onsubmit=v=>{v.preventDefault();rob(async()=>{const d=Object.fromEntries(POLA.map(p=>[p,$(p).value]));d.aktywny=$('aktywny').checked;if(!ed&&!$('obraz').files[0])throw new Error('Dodaj baner.');d.obraz=await plik('obraz');d.obraz_m=await plik('obraz_m');await api(ed?'?id='+ed.id:'',{method:ed?'PUT':'POST',body:JSON.stringify(d)});nowa()},'Zapisano.')};
+nowa();wczytaj().catch(x=>{ekran(false);if(!/Zaloguj/.test(x.message))info(x.message)});
+}</script></body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "abortomat",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
